@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bunny Vocab ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #fdf0f5;
+  --surface: #ffffff;
+  --surface2: #fce8f1;
+  --border: rgba(230,150,190,0.25);
+  --border-strong: rgba(220,120,170,0.4);
+  --text: #5a3050;
+  --muted: #b090a8;
+  --accent: #f472b6;
+  --accent2: #c084fc;
+  --mint: #6ee7b7;
+  --danger: #fb7185;
+  --gold: #fbbf24;
+  --correct: #34d399;
+  --font-head: 'Nunito', sans-serif;
+  --font-body: 'Quicksand', sans-serif;
+  --shadow: 0 4px 20px rgba(244,114,182,0.14);
+  --shadow-card: 0 2px 12px rgba(220,120,170,0.1);
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-head);
+  min-height: 100vh;
+  display: flex; align-items: flex-start; justify-content: center;
+  overflow-x: hidden; position: relative;
+}
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 55% 45% at 5% 5%, rgba(244,114,182,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 35% at 95% 90%, rgba(192,132,252,0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 30% at 80% 10%, rgba(110,231,183,0.08) 0%, transparent 60%);
+}
+.app { width: 100%; max-width: 660px; padding: 28px 20px 48px; position: relative; z-index: 1; }
+
+.screen { display: none; animation: fadeUp 0.4s cubic-bezier(.34,1.2,.64,1); }
+.screen.active { display: block; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(18px) scale(0.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+
+/* HOME */
+.deco-bunny { display: flex; justify-content: center; margin-bottom: 8px; }
+.bunny-svg { filter: drop-shadow(0 6px 16px rgba(244,114,182,0.28)); }
+.home-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(244,114,182,0.1); border: 1px solid rgba(244,114,182,0.25);
+  border-radius: 99px; padding: 5px 16px; font-size: 11px;
+  font-family: var(--font-body); color: var(--accent); font-weight: 700;
+  letter-spacing: 0.06em; margin-bottom: 16px;
+}
+.home-title { font-size: clamp(30px, 7vw, 50px); font-weight: 900; line-height: 1.15; margin-bottom: 8px; }
+.home-title .hi { color: var(--accent); }
+.home-title .lo { color: var(--accent2); }
+.home-sub { font-size: 14px; color: var(--muted); font-family: var(--font-body); font-weight: 500; margin-bottom: 28px; line-height: 1.7; }
+
+.mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+.mode-card {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 20px; padding: 18px 16px;
+  cursor: pointer; transition: all 0.22s cubic-bezier(.34,1.3,.64,1);
+  box-shadow: var(--shadow-card); position: relative; overflow: hidden;
+}
+.mode-card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  border-radius: 20px 20px 0 0; opacity: 0; transition: opacity 0.2s;
+}
+.mode-card.mc::after    { background: linear-gradient(90deg,#f472b6,#c084fc); }
+.mode-card.type::after  { background: linear-gradient(90deg,#6ee7b7,#34d399); }
+.mode-card.match::after { background: linear-gradient(90deg,#fbbf24,#fdba74); }
+.mode-card.speed::after { background: linear-gradient(90deg,#fb7185,#f472b6); }
+.mode-card:hover { transform: translateY(-4px) scale(1.02); box-shadow: var(--shadow); border-color: var(--border-strong); }
+.mode-card:hover::after { opacity: 1; }
+.mode-icon { font-size: 28px; margin-bottom: 8px; display: block; }
+.mode-name { font-size: 15px; font-weight: 800; margin-bottom: 3px; }
+.mode-desc { font-size: 11px; color: var(--muted); font-family: var(--font-body); line-height: 1.4; font-weight: 500; }
+.mode-badge { display: inline-block; font-size: 10px; font-family: var(--font-body); padding: 2px 8px; border-radius: 99px; margin-top: 8px; font-weight: 700; }
+.badge-pink  { background: rgba(244,114,182,0.15); color: #db2777; }
+.badge-mint  { background: rgba(110,231,183,0.2);  color: #059669; }
+.badge-gold  { background: rgba(251,191,36,0.18);  color: #d97706; }
+.badge-red   { background: rgba(251,113,133,0.15); color: #e11d48; }
+
+.stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; border-top: 1.5px dashed rgba(244,114,182,0.2); padding-top: 20px; }
+.stat { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 12px 8px; text-align: center; box-shadow: var(--shadow-card); }
+.stat-num { font-size: 22px; font-weight: 900; color: var(--accent); }
+.stat-label { font-size: 10px; color: var(--muted); font-family: var(--font-body); font-weight: 600; margin-top: 2px; }
+
+/* QUIZ HEADER */
+.quiz-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; gap: 12px; }
+.back-btn {
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 99px;
+  padding: 7px 14px; font-size: 12px; color: var(--muted); cursor: pointer;
+  font-family: var(--font-body); font-weight: 600; transition: all 0.15s;
+  white-space: nowrap; box-shadow: var(--shadow-card);
+}
+.back-btn:hover { color: var(--accent); border-color: var(--accent); }
+.progress-wrap { flex: 1; }
+.progress-track { height: 8px; background: var(--surface2); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg,#f472b6,#c084fc); border-radius: 99px; transition: width 0.5s cubic-bezier(.4,0,.2,1); }
+.progress-text { font-size: 11px; font-family: var(--font-body); font-weight: 600; color: var(--muted); margin-top: 4px; text-align: right; }
+.score-pill {
+  background: linear-gradient(135deg,#fef3c7,#fde68a); border: 1.5px solid rgba(251,191,36,0.4);
+  border-radius: 99px; padding: 6px 14px; font-size: 13px; font-weight: 800;
+  color: #92400e; white-space: nowrap; box-shadow: 0 2px 8px rgba(251,191,36,0.2);
+}
+
+/* STREAK */
+.streak-bar { display: flex; gap: 5px; margin-bottom: 14px; }
+.streak-dot { flex: 1; height: 7px; border-radius: 99px; background: var(--surface2); transition: all 0.3s; }
+.streak-dot.hit { background: linear-gradient(90deg,#f472b6,#c084fc); }
+.streak-dot.miss { background: var(--danger); }
+
+/* TIMER */
+.timer-ring-wrap { display: flex; justify-content: center; margin-bottom: 18px; }
+.timer-ring { width: 60px; height: 60px; position: relative; display: flex; align-items: center; justify-content: center; }
+.timer-svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.timer-circle-bg { fill: none; stroke: var(--surface2); stroke-width: 4; }
+.timer-circle { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset 1s linear, stroke 0.3s; }
+.timer-num { font-size: 18px; font-weight: 900; color: var(--text); position: relative; z-index: 1; }
+
+/* Q CARD */
+.q-card {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 24px; padding: 22px; margin-bottom: 14px;
+  box-shadow: var(--shadow-card); position: relative; overflow: hidden;
+}
+.q-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg,#f472b6,#c084fc,#6ee7b7);
+}
+.q-level { font-size: 11px; font-family: var(--font-body); font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+.q-word { font-size: clamp(24px,5vw,38px); font-weight: 900; letter-spacing: -0.01em; margin-bottom: 6px; line-height: 1.1; }
+.q-pos { font-size: 12px; font-family: var(--font-body); font-weight: 700; color: var(--accent2); display: inline-block; background: rgba(192,132,252,0.12); padding: 3px 10px; border-radius: 99px; }
+
+/* OPTIONS */
+.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.opt-btn {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 16px; padding: 13px 12px; text-align: left; cursor: pointer;
+  font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--text);
+  transition: all 0.18s; box-shadow: var(--shadow-card); line-height: 1.4;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(244,114,182,0.05); transform: scale(1.02); }
+.opt-btn.correct { background: rgba(52,211,153,0.1); border-color: var(--correct); color: #065f46; }
+.opt-btn.wrong   { background: rgba(251,113,133,0.1); border-color: var(--danger); color: #9f1239; }
+.opt-btn:disabled { cursor: default; transform: none; }
+.opt-key {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; background: var(--surface2); border-radius: 7px;
+  font-size: 10px; font-weight: 800; margin-right: 7px; color: var(--muted); vertical-align: middle; flex-shrink: 0;
+}
+
+/* FEEDBACK */
+.feedback {
+  background: rgba(244,114,182,0.06); border: 1.5px solid rgba(244,114,182,0.2);
+  border-radius: 16px; padding: 13px 16px; font-size: 13px;
+  font-family: var(--font-body); font-weight: 500; color: var(--muted);
+  line-height: 1.6; margin-top: 4px; display: none; animation: fadeUp 0.3s ease;
+}
+.feedback.show { display: block; }
+.feedback strong { color: var(--text); font-weight: 700; }
+
+.next-btn {
+  width: 100%; background: linear-gradient(135deg,#f472b6,#c084fc);
+  color: white; border: none; border-radius: 16px; padding: 14px;
+  font-family: var(--font-head); font-size: 15px; font-weight: 800;
+  cursor: pointer; margin-top: 10px; transition: all 0.2s;
+  display: none; box-shadow: 0 4px 16px rgba(244,114,182,0.3);
+}
+.next-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(244,114,182,0.4); }
+.next-btn.show { display: block; animation: fadeUp 0.3s cubic-bezier(.34,1.3,.64,1); }
+
+/* MODE LABEL */
+.mode-label { font-size: 12px; font-family: var(--font-body); font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; }
+
+/* TYPE */
+.type-def-card {
+  background: var(--surface2); border: 1.5px solid var(--border);
+  border-radius: 16px; padding: 16px 18px; margin-bottom: 14px;
+  font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.6;
+}
+.hint-letters {
+  font-family: var(--font-body); font-size: 22px; letter-spacing: 0.25em;
+  color: var(--muted); margin-bottom: 12px; display: none; font-weight: 700;
+  text-align: center; padding: 12px; background: var(--surface);
+  border-radius: 14px; border: 1.5px dashed var(--border-strong);
+}
+.hint-letters span.revealed { color: var(--accent); }
+.type-input {
+  width: 100%; background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 14px 18px; font-family: var(--font-body);
+  font-size: 18px; font-weight: 700; color: var(--text); outline: none;
+  transition: border-color 0.2s; margin-bottom: 10px; letter-spacing: 0.03em;
+}
+.type-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(244,114,182,0.12); }
+.type-input.correct { border-color: var(--correct); color: #065f46; background: rgba(52,211,153,0.05); }
+.type-input.wrong   { border-color: var(--danger);  color: #9f1239; background: rgba(251,113,133,0.05); }
+.hint-btn {
+  background: none; border: 1.5px solid var(--border); border-radius: 10px;
+  padding: 7px 14px; font-size: 12px; font-family: var(--font-body); font-weight: 600;
+  color: var(--muted); cursor: pointer; transition: all 0.15s; margin-bottom: 12px;
+}
+.hint-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* MATCH */
+.match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.match-col { display: flex; flex-direction: column; gap: 8px; }
+.match-item {
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
+  padding: 12px; cursor: pointer; font-size: 13px; font-weight: 700;
+  font-family: var(--font-body); transition: all 0.18s; text-align: center;
+  min-height: 54px; display: flex; align-items: center; justify-content: center;
+  line-height: 1.3; box-shadow: var(--shadow-card);
+}
+.match-item:hover:not(.matched):not(.selected) { border-color: var(--accent); transform: scale(1.02); }
+.match-item.selected { border-color: var(--accent2); background: rgba(192,132,252,0.1); box-shadow: 0 0 0 3px rgba(192,132,252,0.15); }
+.match-item.matched  { border-color: var(--correct); background: rgba(52,211,153,0.08); color: #065f46; pointer-events: none; }
+.match-item.wrong-flash { border-color: var(--danger); background: rgba(251,113,133,0.08); animation: shake 0.35s ease; }
+.match-def { font-size: 11px; font-weight: 600; color: var(--muted); }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+
+/* SPEED */
+.speed-word-card {
+  background: linear-gradient(135deg,rgba(244,114,182,0.08),rgba(192,132,252,0.08));
+  border: 1.5px solid rgba(244,114,182,0.2); border-radius: 20px; padding: 20px;
+  margin-bottom: 12px; box-shadow: var(--shadow-card);
+}
+.speed-def-card {
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
+  padding: 15px 18px; font-family: var(--font-body); font-size: 14px; font-weight: 500;
+  color: var(--text); line-height: 1.6; margin-bottom: 14px; box-shadow: var(--shadow-card);
+}
+.speed-prompt { font-size: 12px; font-family: var(--font-body); font-weight: 600; color: var(--muted); margin-top: 6px; }
+
+/* ACTION BUTTONS */
+.action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.action-btn { border-radius: 16px; padding: 14px; font-family: var(--font-head); font-size: 14px; font-weight: 800; cursor: pointer; transition: all 0.2s; border: none; }
+.action-primary { background: linear-gradient(135deg,#f472b6,#c084fc); color: white; box-shadow: 0 4px 16px rgba(244,114,182,0.3); }
+.action-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(244,114,182,0.4); }
+.action-true  { background: linear-gradient(135deg,#6ee7b7,#34d399); color: #065f46; box-shadow: 0 4px 12px rgba(52,211,153,0.25); }
+.action-true:hover { transform: translateY(-2px); }
+.action-false { background: rgba(251,113,133,0.1); border: 1.5px solid rgba(251,113,133,0.3); color: #e11d48; }
+.action-false:hover { background: rgba(251,113,133,0.18); transform: translateY(-2px); }
+.action-secondary { background: var(--surface); border: 1.5px solid var(--border); color: var(--text); box-shadow: var(--shadow-card); }
+.action-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+/* RESULTS */
+.result-header { text-align: center; margin-bottom: 24px; }
+.result-emoji { font-size: 56px; margin-bottom: 10px; display: block; animation: popIn 0.6s cubic-bezier(.34,1.56,.64,1); }
+@keyframes popIn { from{transform:scale(0) rotate(-15deg);} to{transform:scale(1) rotate(0);} }
+.result-score-big {
+  font-size: 68px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; margin-bottom: 4px;
+  background: linear-gradient(135deg,#f472b6,#c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.result-label { font-size: 15px; color: var(--muted); font-family: var(--font-body); font-weight: 600; }
+.result-grade { display: inline-block; font-size: 13px; font-family: var(--font-body); font-weight: 700; padding: 5px 18px; border-radius: 99px; margin-top: 12px; }
+.bow-divider { text-align: center; margin: 16px 0 14px; font-size: 16px; letter-spacing: 0.4em; color: rgba(244,114,182,0.35); }
+.result-breakdown { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+.breakdown-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px; text-align: center; box-shadow: var(--shadow-card); }
+.breakdown-num { font-size: 26px; font-weight: 900; }
+.breakdown-lbl { font-size: 11px; color: var(--muted); font-family: var(--font-body); font-weight: 600; margin-top: 2px; }
+.missed-section { margin-bottom: 18px; }
+.missed-title { font-size: 11px; font-family: var(--font-body); font-weight: 700; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; }
+.missed-item { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 14px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow-card); }
+.missed-word { font-weight: 800; font-size: 13px; }
+.missed-def { font-size: 11px; color: var(--muted); font-family: var(--font-body); font-weight: 500; flex: 1; margin-left: 10px; text-align: right; }
+
+/* XP TOAST */
+.xp-toast {
+  position: fixed; top: 20px; right: 20px;
+  background: white; border: 1.5px solid rgba(244,114,182,0.3);
+  border-radius: 12px; padding: 10px 16px; font-family: var(--font-body);
+  font-size: 13px; font-weight: 700; color: var(--accent); z-index: 999;
+  box-shadow: 0 4px 20px rgba(244,114,182,0.2);
+  animation: toastIn 0.3s cubic-bezier(.34,1.3,.64,1), toastOut 0.3s ease 1.2s forwards;
+  pointer-events: none;
+}
+@keyframes toastIn  { from{opacity:0;transform:translateY(-10px) scale(0.9);} to{opacity:1;transform:translateY(0) scale(1);} }
+@keyframes toastOut { from{opacity:1;} to{opacity:0;} }
+
+/* LOADING */
+.loading-wrap { text-align: center; padding: 60px 0; }
+.lb-title { font-size: 24px; font-weight: 900; color: var(--text); margin: 16px 0 6px; }
+.lb-sub { font-size: 13px; font-family: var(--font-body); font-weight: 500; color: var(--muted); }
+.load-bar-wrap { margin: 20px auto 0; max-width: 200px; height: 8px; background: var(--surface2); border-radius: 99px; overflow: hidden; }
+.load-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg,#f472b6,#c084fc); border-radius: 99px; transition: width 0.4s; }
+/* LIBRARY BUTTON on home */
+.lib-btn {
+  width: 100%; margin-top: 14px;
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 16px; padding: 14px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; transition: all 0.2s; box-shadow: var(--shadow-card);
+  font-family: var(--font-head); text-decoration: none;
+}
+.lib-btn:hover { border-color: var(--accent2); transform: translateY(-2px); box-shadow: var(--shadow); }
+.lib-btn-left { display: flex; align-items: center; gap: 12px; }
+.lib-btn-icon { font-size: 24px; }
+.lib-btn-title { font-size: 15px; font-weight: 800; color: var(--text); }
+.lib-btn-sub { font-size: 11px; color: var(--muted); font-family: var(--font-body); font-weight: 500; margin-top: 1px; }
+.lib-btn-arrow { font-size: 18px; color: var(--muted); }
+
+/* LIBRARY SCREEN */
+.lib-header { margin-bottom: 20px; }
+.lib-title-text { font-size: 22px; font-weight: 900; }
+.lib-subtitle { font-size: 12px; color: var(--muted); font-family: var(--font-body); font-weight: 500; margin-top: 3px; }
+.deck-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.deck-card {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 20px; padding: 18px 16px;
+  cursor: pointer; transition: all 0.22s cubic-bezier(.34,1.3,.64,1);
+  box-shadow: var(--shadow-card); position: relative; overflow: hidden;
+}
+.deck-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 20px 20px 0 0; }
+.deck-card:hover { transform: translateY(-4px) scale(1.02); box-shadow: var(--shadow); border-color: var(--border-strong); }
+.deck-emoji { font-size: 26px; margin-bottom: 8px; display: block; }
+.deck-name { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 4px; line-height: 1.3; }
+.deck-count { font-size: 11px; color: var(--muted); font-family: var(--font-body); font-weight: 600; }
+.deck-tag { display: inline-block; font-size: 10px; font-family: var(--font-body); font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-top: 8px; }
+.deck-add {
+  background: rgba(192,132,252,0.05); border: 1.5px dashed rgba(192,132,252,0.4);
+  border-radius: 20px; padding: 18px 16px; cursor: pointer; transition: all 0.2s;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; min-height: 130px;
+}
+.deck-add:hover { background: rgba(192,132,252,0.1); border-color: var(--accent2); transform: translateY(-2px); }
+.deck-add-icon { font-size: 28px; margin-bottom: 8px; }
+.deck-add-text { font-size: 13px; font-weight: 700; color: var(--accent2); }
+.deck-add-sub { font-size: 10px; color: var(--muted); font-family: var(--font-body); font-weight: 500; margin-top: 3px; }
+
+/* DECK DETAIL */
+.deck-detail-header { margin-bottom: 16px; }
+.deck-detail-title { font-size: 22px; font-weight: 900; margin-bottom: 4px; }
+.deck-detail-meta { font-size: 12px; color: var(--muted); font-family: var(--font-body); font-weight: 500; }
+.play-deck-btn {
+  width: 100%; background: linear-gradient(135deg,#f472b6,#c084fc);
+  color: white; border: none; border-radius: 16px; padding: 14px;
+  font-family: var(--font-head); font-size: 15px; font-weight: 800;
+  cursor: pointer; margin-bottom: 16px; transition: all 0.2s;
+  box-shadow: 0 4px 16px rgba(244,114,182,0.3);
+}
+.play-deck-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(244,114,182,0.4); }
+.vocab-table-wrap { border-radius: 16px; box-shadow: var(--shadow-card); overflow: hidden; }
+.vocab-table { width: 100%; border-collapse: collapse; font-family: var(--font-body); font-size: 13px; }
+.vocab-table th { background: var(--surface2); padding: 10px 14px; text-align: left; font-weight: 700; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1.5px solid var(--border); }
+.vocab-table td { padding: 10px 14px; border-bottom: 1px solid rgba(230,150,190,0.12); background: var(--surface); vertical-align: top; }
+.vocab-table tr:last-child td { border-bottom: none; }
+.vocab-table tr:hover td { background: rgba(244,114,182,0.03); }
+.word-cell { font-weight: 700; color: var(--text); }
+.def-cell { color: var(--muted); line-height: 1.5; }
+.level-chip { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; }
+.lv-b1 { background: rgba(110,231,183,0.2); color: #059669; }
+.lv-b2 { background: rgba(96,165,250,0.2); color: #2563eb; }
+.lv-c1 { background: rgba(192,132,252,0.2); color: #7c3aed; }
+.lv-c2 { background: rgba(251,113,133,0.2); color: #e11d48; }
+
+/* ADD DECK FORM */
+.form-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 20px; padding: 20px; box-shadow: var(--shadow-card); margin-bottom: 16px; }
+.form-label { font-size: 12px; font-family: var(--font-body); font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; display: block; }
+.form-input { width: 100%; background: var(--surface2); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px; font-family: var(--font-body); font-size: 14px; font-weight: 600; color: var(--text); outline: none; transition: border-color 0.2s; margin-bottom: 14px; }
+.form-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(244,114,182,0.1); }
+.form-textarea { width: 100%; background: var(--surface2); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px; font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--text); outline: none; resize: vertical; min-height: 160px; transition: border-color 0.2s; margin-bottom: 6px; line-height: 1.6; }
+.form-textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(244,114,182,0.1); }
+.form-hint { font-size: 11px; color: var(--muted); font-family: var(--font-body); margin-bottom: 16px; line-height: 1.6; }
+.form-err { font-size: 12px; color: var(--danger); font-family: var(--font-body); font-weight: 600; margin-bottom: 10px; display: none; }
+.form-err.show { display: block; }
+#csv-drop-zone { display: block; background: var(--surface2); border: 1.5px dashed var(--border-strong); border-radius: 12px; padding: 18px; text-align: center; cursor: pointer; margin-bottom: 14px; transition: all 0.2s; }
+#csv-drop-zone:hover { border-color: var(--accent); background: rgba(244,114,182,0.05); }
+
+/* MODE POPUP */
+.popup-overlay { position: fixed; inset: 0; background: rgba(90,48,80,0.3); backdrop-filter: blur(4px); z-index: 100; display: none; align-items: flex-end; justify-content: center; }
+.popup-overlay.show { display: flex; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+.popup-sheet { background: var(--bg); border-radius: 28px 28px 0 0; padding: 24px 20px 36px; width: 100%; max-width: 660px; box-shadow: 0 -8px 40px rgba(244,114,182,0.2); animation: slideUp 0.35s cubic-bezier(.34,1.2,.64,1); }
+@keyframes slideUp { from{transform:translateY(100%);} to{transform:translateY(0);} }
+.popup-handle { width: 40px; height: 4px; background: var(--border-strong); border-radius: 99px; margin: 0 auto 20px; }
+.popup-title { font-size: 18px; font-weight: 900; margin-bottom: 4px; text-align: center; }
+.popup-sub { font-size: 12px; color: var(--muted); font-family: var(--font-body); text-align: center; margin-bottom: 20px; }
+.popup-mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.popup-mode-btn { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 16px 12px; cursor: pointer; transition: all 0.2s; box-shadow: var(--shadow-card); text-align: center; font-family: var(--font-head); }
+.popup-mode-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--accent); }
+.popup-mode-icon { font-size: 24px; margin-bottom: 6px; display: block; }
+.popup-mode-name { font-size: 13px; font-weight: 800; color: var(--text); }
+.popup-close { width: 100%; margin-top: 12px; background: none; border: 1.5px solid var(--border); border-radius: 14px; padding: 12px; font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.15s; }
+.popup-close:hover { border-color: var(--accent); color: var(--accent); }
+
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- BUNNY SVG (reusable inline) -->
+<template id="bunny-tpl">
+<svg width="90" height="100" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg" class="bunny-svg">
+  <ellipse cx="32" cy="32" rx="10" ry="22" fill="#fce8f1" stroke="#f472b6" stroke-width="1.5"/>
+  <ellipse cx="32" cy="32" rx="5" ry="16" fill="#fbb6d6"/>
+  <ellipse cx="68" cy="32" rx="10" ry="22" fill="#fce8f1" stroke="#f472b6" stroke-width="1.5"/>
+  <ellipse cx="68" cy="32" rx="5" ry="16" fill="#fbb6d6"/>
+  <ellipse cx="50" cy="62" rx="28" ry="26" fill="#fef0f7" stroke="#f472b6" stroke-width="1.5"/>
+  <ellipse cx="41" cy="57" rx="4" ry="4.5" fill="#5a3050"/>
+  <ellipse cx="59" cy="57" rx="4" ry="4.5" fill="#5a3050"/>
+  <circle cx="42.5" cy="55.5" r="1.2" fill="white"/>
+  <circle cx="60.5" cy="55.5" r="1.2" fill="white"/>
+  <ellipse cx="36" cy="65" rx="6" ry="3" fill="#f9a8d4" opacity="0.55"/>
+  <ellipse cx="64" cy="65" rx="6" ry="3" fill="#f9a8d4" opacity="0.55"/>
+  <ellipse cx="50" cy="67" rx="2.5" ry="1.8" fill="#f472b6"/>
+  <path d="M47 70 Q50 73.5 53 70" stroke="#f472b6" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <path d="M40 85 Q50 80 60 85 Q50 90 40 85Z" fill="#f472b6"/>
+  <circle cx="50" cy="85" r="3.5" fill="#c084fc"/>
+  <ellipse cx="50" cy="99" rx="18" ry="9" fill="#fce8f1" stroke="#f472b6" stroke-width="1.5"/>
+</svg>
+</template>
+
+<!-- LOADING -->
+<div class="screen active" id="screen-loading">
+  <div class="loading-wrap">
+    <div class="deco-bunny" id="load-bunny"></div>
+    <div class="lb-title">Bunny Vocab ♡</div>
+    <div class="lb-sub" id="load-status">Đang chuẩn bị từ vựng dễ thương...</div>
+    <div class="load-bar-wrap"><div class="load-bar-fill" id="load-bar"></div></div>
+  </div>
+</div>
+
+<!-- HOME -->
+<div class="screen" id="screen-home">
+  <div class="deco-bunny" id="home-bunny"></div>
+  <div class="home-tag">✦ vocab trainer ✦</div>
+  <h1 class="home-title">Học từ vựng<br><span class="hi">thật vui</span> <span class="lo">nào~</span> ♡</h1>
+  <p class="home-sub"><span id="home-total">117</span> từ · 4 chế độ luyện tập dễ thương<br>Chọn mode bạn thích để bắt đầu nhé!</p>
+  <div class="mode-grid">
+    <div class="mode-card mc" onclick="startMode('mc')">
+      <span class="mode-icon">🎀</span>
+      <div class="mode-name">Multiple Choice</div>
+      <div class="mode-desc">Chọn nghĩa đúng trong 4 đáp án</div>
+      <span class="mode-badge badge-pink">Classic ♡</span>
+    </div>
+    <div class="mode-card type" onclick="startMode('type')">
+      <span class="mode-icon">🌿</span>
+      <div class="mode-name">Type It</div>
+      <div class="mode-desc">Gõ từ đúng từ định nghĩa</div>
+      <span class="mode-badge badge-mint">Hard mode</span>
+    </div>
+    <div class="mode-card match" onclick="startMode('match')">
+      <span class="mode-icon">🌸</span>
+      <div class="mode-name">Matching</div>
+      <div class="mode-desc">Nối từ với nghĩa tương ứng</div>
+      <span class="mode-badge badge-gold">Strategic</span>
+    </div>
+    <div class="mode-card speed" onclick="startMode('speed')">
+      <span class="mode-icon">⚡</span>
+      <div class="mode-name">Speed Round</div>
+      <div class="mode-desc">Đúng/Sai trong 5 giây mỗi câu</div>
+      <span class="mode-badge badge-red">Adrenaline!</span>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num" id="home-total-stat">117</div><div class="stat-label">Tổng từ 📖</div></div>
+    <div class="stat"><div class="stat-num" id="home-best">0</div><div class="stat-label">Best ⭐</div></div>
+    <div class="stat"><div class="stat-num" id="home-played">0</div><div class="stat-label">Played 🎮</div></div>
+    <div class="stat"><div class="stat-num" id="home-streak">0</div><div class="stat-label">Streak 🔥</div></div>
+  </div>
+  <button class="lib-btn" onclick="showScreen('library')">
+    <div class="lib-btn-left">
+      <span class="lib-btn-icon">📚</span>
+      <div class="lib-btn-text">
+        <div class="lib-btn-title">Thư viện từ vựng</div>
+        <div class="lib-btn-sub">Xem & ôn tập theo từng đề thi</div>
+      </div>
+    </div>
+    <span class="lib-btn-arrow">→</span>
+  </button>
+</div>
+
+<!-- LIBRARY -->
+<div class="screen" id="screen-library">
+  <div class="quiz-header" style="margin-bottom:20px;">
+    <button class="back-btn" onclick="showScreen('home')">← Back</button>
+    <div style="flex:1;padding-left:8px;">
+      <div class="lib-title-text">📚 Thư viện</div>
+      <div class="lib-subtitle" id="lib-total-info">Tổng hợp từ vựng theo đề thi</div>
+    </div>
+  </div>
+  <div class="deck-grid" id="deck-grid"></div>
+</div>
+
+<!-- DECK DETAIL -->
+<div class="screen" id="screen-deck-detail">
+  <div class="quiz-header" style="margin-bottom:16px;">
+    <button class="back-btn" onclick="showScreen('library')">← Back</button>
+    <div style="flex:1;padding-left:8px;">
+      <div class="deck-detail-title" id="detail-title"></div>
+      <div class="deck-detail-meta" id="detail-meta"></div>
+    </div>
+  </div>
+  <button class="play-deck-btn" onclick="openModePopup()">🎮 Chơi với bộ này ♡</button>
+  <div class="vocab-table-wrap">
+    <table class="vocab-table">
+      <thead><tr><th>#</th><th>Từ vựng</th><th>Nghĩa</th><th>Cấp</th></tr></thead>
+      <tbody id="detail-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ADD DECK -->
+<div class="screen" id="screen-add-deck">
+  <div class="quiz-header" style="margin-bottom:20px;">
+    <button class="back-btn" onclick="showScreen('library')">← Back</button>
+    <div style="flex:1;padding-left:8px;">
+      <div class="lib-title-text">➕ Thêm bộ từ</div>
+      <div class="lib-subtitle">Upload CSV hoặc nhập thủ công</div>
+    </div>
+  </div>
+  <div class="form-card">
+    <label class="form-label">Tên đề thi</label>
+    <input class="form-input" id="deck-name-input" placeholder="Ví dụ: Moon số 4, Đề thi thử THPT..." />
+
+    <label class="form-label">Upload file CSV</label>
+    <label id="csv-drop-zone" style="display:block;background:var(--surface2);border:1.5px dashed var(--border-strong);border-radius:12px;padding:18px;text-align:center;cursor:pointer;margin-bottom:14px;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border-strong)'">
+      <input type="file" id="csv-file-input" accept=".csv,.txt" style="display:none" onchange="handleCSVFile(this)">
+      <div id="csv-drop-label">
+        <div style="font-size:24px;margin-bottom:6px">📂</div>
+        <div style="font-size:13px;font-weight:700;color:var(--accent2)">Bấm để chọn file CSV</div>
+        <div style="font-size:11px;color:var(--muted);font-family:var(--font-body);margin-top:3px">Hỗ trợ .csv · không cần header · cột 1 = từ, cột 2 = nghĩa</div>
+      </div>
+    </label>
+
+    <label class="form-label">Hoặc nhập / paste thủ công</label>
+    <textarea class="form-textarea" id="deck-vocab-input" placeholder="Mỗi dòng 1 từ, format: từ,nghĩa&#10;&#10;Ví dụ:&#10;proliferation,sự bùng phát lan rộng&#10;sophisticated,tinh vi phức tạp cao cấp"></textarea>
+    <div class="form-hint">✦ Khi upload CSV, nội dung sẽ tự điền vào ô trên — bạn có thể chỉnh sửa trước khi thêm<br>✦ Tách từ và nghĩa bằng dấu phẩy đầu tiên trong dòng · Không cần header</div>
+    <div class="form-err" id="form-err"></div>
+    <div class="action-row">
+      <button class="action-btn action-primary" onclick="submitNewDeck()">✓ Thêm bộ từ ♡</button>
+      <button class="action-btn action-secondary" onclick="cancelAddDeck()">Huỷ</button>
+    </div>
+  </div>
+</div>
+
+<!-- MC -->
+<div class="screen" id="screen-mc">
+  <div class="quiz-header">
+    <button class="back-btn" onclick="goHome()">← Back</button>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="mc-progress" style="width:0%"></div></div>
+      <div class="progress-text" id="mc-progress-text">0 / 10</div>
+    </div>
+    <div class="score-pill">⭐ <span id="mc-score">0</span></div>
+  </div>
+  <div class="streak-bar" id="mc-streak"></div>
+  <div class="timer-ring-wrap">
+    <div class="timer-ring">
+      <svg class="timer-svg" viewBox="0 0 60 60">
+        <circle class="timer-circle-bg" cx="30" cy="30" r="26"/>
+        <circle class="timer-circle" id="mc-timer-circle" cx="30" cy="30" r="26" stroke-dasharray="163.4" stroke-dashoffset="0"/>
+      </svg>
+      <div class="timer-num" id="mc-timer">15</div>
+    </div>
+  </div>
+  <div class="q-card">
+    <div class="q-level" id="mc-level"></div>
+    <div class="q-word" id="mc-word"></div>
+    <div class="q-pos" id="mc-pos"></div>
+  </div>
+  <div class="options-grid" id="mc-options"></div>
+  <div class="feedback" id="mc-feedback"></div>
+  <button class="next-btn" id="mc-next" onclick="mcNext()">Câu tiếp theo ♡</button>
+</div>
+
+<!-- TYPE -->
+<div class="screen" id="screen-type">
+  <div class="quiz-header">
+    <button class="back-btn" onclick="goHome()">← Back</button>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="type-progress" style="width:0%"></div></div>
+      <div class="progress-text" id="type-progress-text">0 / 10</div>
+    </div>
+    <div class="score-pill">⭐ <span id="type-score">0</span></div>
+  </div>
+  <div class="streak-bar" id="type-streak"></div>
+  <div class="mode-label">🌿 Gõ từ vựng vào nhé~</div>
+  <div class="q-level" id="type-level"></div>
+  <div class="type-def-card" id="type-def"></div>
+  <div class="hint-letters" id="type-hints"></div>
+  <input class="type-input" id="type-input" placeholder="Gõ từ vựng vào đây..." autocomplete="off" autocorrect="off" spellcheck="false" onkeydown="typeKeydown(event)">
+  <button class="hint-btn" onclick="showHint()">💡 Gợi ý (+1 chữ cái)</button>
+  <div class="feedback" id="type-feedback"></div>
+  <button class="next-btn" id="type-next" onclick="typeNext()">Câu tiếp theo ♡</button>
+</div>
+
+<!-- MATCH -->
+<div class="screen" id="screen-match">
+  <div class="quiz-header">
+    <button class="back-btn" onclick="goHome()">← Back</button>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="match-progress" style="width:0%"></div></div>
+      <div class="progress-text" id="match-progress-text">0 / 6</div>
+    </div>
+    <div class="score-pill">⭐ <span id="match-score">0</span></div>
+  </div>
+  <div class="mode-label">🌸 Nối từ với nghĩa~</div>
+  <div class="match-grid">
+    <div class="match-col" id="match-words"></div>
+    <div class="match-col" id="match-defs"></div>
+  </div>
+  <div class="feedback" id="match-feedback"></div>
+</div>
+
+<!-- SPEED -->
+<div class="screen" id="screen-speed">
+  <div class="quiz-header">
+    <button class="back-btn" onclick="goHome()">← Back</button>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="speed-progress" style="width:0%"></div></div>
+      <div class="progress-text" id="speed-progress-text">0 / 12</div>
+    </div>
+    <div class="score-pill">⭐ <span id="speed-score">0</span></div>
+  </div>
+  <div class="timer-ring-wrap">
+    <div class="timer-ring">
+      <svg class="timer-svg" viewBox="0 0 60 60">
+        <circle class="timer-circle-bg" cx="30" cy="30" r="26"/>
+        <circle class="timer-circle" id="speed-timer-circle" cx="30" cy="30" r="26" stroke-dasharray="163.4" stroke-dashoffset="0"/>
+      </svg>
+      <div class="timer-num" id="speed-timer">5</div>
+    </div>
+  </div>
+  <div class="mode-label">⚡ Đúng hay Sai?</div>
+  <div class="speed-word-card">
+    <div class="q-word" id="speed-word" style="font-size:clamp(22px,4vw,34px)"></div>
+    <div class="speed-prompt">Định nghĩa bên dưới có <strong>đúng</strong> không?</div>
+  </div>
+  <div class="speed-def-card" id="speed-def"></div>
+  <div class="action-row">
+    <button class="action-btn action-true"  onclick="speedAnswer(true)"  id="speed-true">✓ Đúng rồi!</button>
+    <button class="action-btn action-false" onclick="speedAnswer(false)" id="speed-false">✗ Sai rồi~</button>
+  </div>
+  <div class="feedback" id="speed-feedback" style="margin-top:12px;"></div>
+</div>
+
+<!-- RESULTS -->
+<div class="screen" id="screen-result">
+  <div class="result-header">
+    <span class="result-emoji" id="result-emoji">🌸</span>
+    <div class="result-score-big"><span id="result-pct">0</span>%</div>
+    <div class="result-label" id="result-label">Hoàn thành!</div>
+    <div class="result-grade" id="result-grade"></div>
+  </div>
+  <div class="bow-divider">✦ ♡ ✦</div>
+  <div class="result-breakdown">
+    <div class="breakdown-card"><div class="breakdown-num" style="color:#059669" id="res-correct">0</div><div class="breakdown-lbl">Đúng ✓</div></div>
+    <div class="breakdown-card"><div class="breakdown-num" style="color:#e11d48" id="res-wrong">0</div><div class="breakdown-lbl">Sai ✗</div></div>
+    <div class="breakdown-card"><div class="breakdown-num" style="color:#d97706" id="res-pts">0</div><div class="breakdown-lbl">Điểm ⭐</div></div>
+  </div>
+  <div class="missed-section" id="missed-section"></div>
+  <div class="action-row">
+    <button class="action-btn action-primary" id="retry-btn">↺ Chơi lại~</button>
+    <button class="action-btn action-secondary" onclick="goHome()">♡ Về nhà</button>
+  </div>
+</div>
+
+
+<!-- MODE POPUP -->
+<div class="popup-overlay" id="mode-popup">
+  <div class="popup-sheet">
+    <div class="popup-handle"></div>
+    <div class="popup-title" id="popup-deck-name"></div>
+    <div class="popup-sub">Chọn chế độ luyện tập~</div>
+    <div class="popup-mode-grid">
+      <button class="popup-mode-btn" onclick="startDeckMode('mc')"><span class="popup-mode-icon">🎀</span><div class="popup-mode-name">Multiple Choice</div></button>
+      <button class="popup-mode-btn" onclick="startDeckMode('type')"><span class="popup-mode-icon">🌿</span><div class="popup-mode-name">Type It</div></button>
+      <button class="popup-mode-btn" onclick="startDeckMode('match')"><span class="popup-mode-icon">🌸</span><div class="popup-mode-name">Matching</div></button>
+      <button class="popup-mode-btn" onclick="startDeckMode('speed')"><span class="popup-mode-icon">⚡</span><div class="popup-mode-name">Speed Round</div></button>
+    </div>
+    <button class="popup-close" onclick="closeModePopup()">Đóng lại~</button>
+  </div>
+</div>
+
+</div>
+<script>
+// Inject bunny SVG from template
+function injectBunny(id) {
+  const tpl = document.getElementById('bunny-tpl');
+  const el = document.getElementById(id);
+  if (tpl && el) el.appendChild(tpl.content.cloneNode(true));
+}
+injectBunny('load-bunny');
+injectBunny('home-bunny');
+
+const SHEET_VOCAB = [{"word":"Performative","def":"làm màu, thích thể hiện","level":"B2","pos":"word"},{"word":"derision","def":"sự chế nhạo","level":"B2","pos":"word"},{"word":"awash +with","def":"lấp đầy","level":"B2","pos":"word"},{"word":"degenerate into","def":"suy thoái","level":"B2","pos":"word"},{"word":"ostentatious","def":"màu mè, phô trương","level":"B2","pos":"word"},{"word":"Purist","def":"Người theo chủ nghĩa thuần túy, tuân thủ nghiêm ngặt","level":"B2","pos":"word"},{"word":"Encroachment","def":"sự xâm lấn, xâm chiếm","level":"B2","pos":"word"},{"word":"Cynicism","def":"skepticism / hoài nghi, yếm thế","level":"B2","pos":"word"},{"word":"Undisguised","def":"obvious / không che giấu","level":"B2","pos":"word"},{"word":"Sedentary","def":"thụ động, ngồi nhiều","level":"B2","pos":"word"},{"word":"intimidate","def":"áp lực, hoảng sợ","level":"B2","pos":"word"},{"word":"exertion","def":"sự nỗ lực cố gắng","level":"B2","pos":"word"},{"word":"attire","def":"quần áo, trang phục","level":"B2","pos":"word"},{"word":"devoid","def":"empty / hoàn toàn không có","level":"B2","pos":"word"},{"word":"audible","def":"có thể nghe được","level":"B2","pos":"word"},{"word":"hollow","def":"trống rỗng","level":"B2","pos":"word"},{"word":"high-pitched","def":"chói tai, âm thanh cao","level":"B2","pos":"word"},{"word":"exclusive","def":"chuyên biệt, dành riêng","level":"B2","pos":"word"},{"word":"elite","def":"tinh hoa, cao cấp — elite sport: thể thao cao cấp","level":"B2","pos":"word"},{"word":"aggressively","def":"dramatically, significantly — một cách dữ dội","level":"B2","pos":"word"},{"word":"Partition","def":"phân chia một vùng lớn thành nhiều vùng nhỏ","level":"B2","pos":"word"},{"word":"frenzied","def":"cuồng loạn, điên cuồng","level":"B2","pos":"word"},{"word":"influx","def":"sự tràn vào, sự ập đến (của 1 nhóm người, 1 sự kiện gì đó)","level":"B2","pos":"word"},{"word":"rectangular","def":"hình chữ nhật","level":"B2","pos":"word"},{"word":"paddle","def":"cây vợt (bóng bàn)","level":"B2","pos":"word"},{"word":"startling","def":"astonishing, surprising / đáng kinh ngạc","level":"B2","pos":"word"},{"word":"velocity","def":"vận tốc","level":"B2","pos":"word"},{"word":"colonize","def":"xâm chiếm, thuộc địa hóa","level":"B2","pos":"word"},{"word":"zeal","def":"passion / nhiệt huyết, đam mê mạnh mẽ","level":"B2","pos":"word"},{"word":"explosive","def":"có tính chất bùng nổ","level":"B2","pos":"word"},{"word":"stem from","def":"bắt nguồn từ","level":"B2","pos":"word"},{"word":"competence","def":"năng lực","level":"B2","pos":"word"},{"word":"intuitive","def":"thuộc về trực giác — intuition (n): trực giác","level":"B2","pos":"word"},{"word":"novice","def":"newbie / người mới bắt đầu","level":"B2","pos":"word"},{"word":"egalitarian","def":"công bằng, bình đẳng cho mọi người","level":"B2","pos":"word"},{"word":"corporate","def":"thuộc về doanh nghiệp","level":"B2","pos":"word"},{"word":"amusement","def":"giải trí, sự vui vẻ","level":"B2","pos":"word"},{"word":"rigorous","def":"nghiêm ngặt, khắt khe","level":"B2","pos":"word"},{"word":"contentiousness","def":"sự gây tranh cãi — contentious (adj): gây tranh cãi","level":"C1","pos":"word"},{"word":"discourse","def":"conversation, talk / thảo luận, diễn ngôn","level":"C1","pos":"word"},{"word":"sartorial","def":"liên quan đến quần áo, thời trang","level":"C1","pos":"word"},{"word":"commercialization","def":"thương mại hóa","level":"B2","pos":"word"},{"word":"transition","def":"sự chuyển dịch","level":"B2","pos":"word"},{"word":"sentiment","def":"tình cảm, cảm nghĩ","level":"B2","pos":"word"},{"word":"resistance","def":"sự chống đối","level":"B2","pos":"word"},{"word":"acceptance","def":"sự đồng thuận","level":"B2","pos":"word"},{"word":"cruise ship","def":"du thuyền","level":"B2","pos":"word"},{"word":"hostility","def":"sự thù hận","level":"B2","pos":"word"},{"word":"hospitality","def":"sự hiếu khách","level":"B2","pos":"word"},{"word":"saturation","def":"sự bão hòa (không phát triển nữa)","level":"B2","pos":"word"},{"word":"bottleneck","def":"nút thắt cổ chai — điểm nghẽn","level":"B2","pos":"word"},{"word":"confrontation","def":"sự đối đầu","level":"B2","pos":"word"},{"word":"boon","def":"điềm lành, dấu hiệu tốt — economic boon: lợi ích kinh tế","level":"B2","pos":"word"},{"word":"reconfiguration","def":"tái thiết lập, tái cấu trúc","level":"C1","pos":"word"},{"word":"vanish","def":"biến mất một cách đột ngột","level":"B2","pos":"word"},{"word":"dissipate","def":"tiêu tan — dùng cho sương mù, cơn giận","level":"C1","pos":"word"},{"word":"prohibitive","def":"giá/chi phí quá cao, đắt đỏ — đồng nghĩa: skyrocketing","level":"C1","pos":"word"},{"word":"periphery","def":"vùng ngoại vi, cách xa trung tâm (outskirts)","level":"C1","pos":"word"},{"word":"transient","def":"khách thuê ngắn ngày, tạm thời","level":"B2","pos":"word"},{"word":"aggravate","def":"làm trầm trọng thêm","level":"B2","pos":"word"},{"word":"friction","def":"sự ma sát (vật lý) / sự xung đột (xã hội)","level":"B2","pos":"word"},{"word":"perfunctory","def":"miễn cưỡng, cho có lệ","level":"C1","pos":"word"},{"word":"superficial","def":"giả tạo, hời hợt","level":"B2","pos":"word"},{"word":"congestion","def":"tắc nghẽn","level":"B2","pos":"word"},{"word":"chokepoint","def":"bottleneck, blockage / điểm tắc nghẽn chiến lược","level":"C1","pos":"word"},{"word":"adjacent","def":"ngay sát bên cạnh","level":"B2","pos":"word"},{"word":"populace","def":"quần chúng, công chúng","level":"B2","pos":"word"},{"word":"transactional","def":"mang tính giao dịch (không có cảm xúc, chỉ đạt lợi ích)","level":"C1","pos":"word"},{"word":"reciprocity","def":"mối quan hệ tương trợ lẫn nhau","level":"C1","pos":"word"},{"word":"Municipal","def":"thuộc chính quyền địa phương","level":"B2","pos":"word"},{"word":"exclusionary","def":"mang tính loại trừ","level":"C1","pos":"word"},{"word":"Monetize","def":"kiếm tiền từ cái gì đó","level":"B2","pos":"word"},{"word":"erect","def":"dựng đứng, xây dựng","level":"B2","pos":"word"},{"word":"deter","def":"ngăn chặn, răn đe — deter s.o from doing sth","level":"B2","pos":"word"},{"word":"scenic","def":"có phong cảnh đẹp nên thơ","level":"B2","pos":"word"},{"word":"Amenity","def":"tiện ích — social amenities: các tiện ích xã hội","level":"B2","pos":"word"},{"word":"ignite","def":"châm ngòi (spark)","level":"B2","pos":"word"},{"word":"protocol","def":"hệ thống quy tắc","level":"B2","pos":"word"},{"word":"indifferent","def":"thờ ơ, lãnh đạm với ai đó/điều gì đó","level":"B2","pos":"word"},{"word":"throw caution to the wind","def":"lao vào nguy hiểm mà không có sự đề phòng gì","level":"C1","pos":"word"},{"word":"gamble","def":"đánh cược","level":"B2","pos":"word"}];
+
+const BUILTIN_VOCAB = [
+  {word:"proliferation",level:"C1",pos:"noun",def:"Sự bùng phát, lan rộng nhanh chóng của một thứ gì đó"},
+  {word:"exponentially",level:"C1",pos:"adverb",def:"Tăng theo cấp số nhân, tốc độ tăng ngày càng nhanh hơn"},
+  {word:"compounded",level:"C2",pos:"verb/adj",def:"Trở nên trầm trọng hơn; bị chồng chất thêm bởi yếu tố khác"},
+  {word:"legacy systems",level:"B2",pos:"noun phrase",def:"Hệ thống công nghệ cũ, lỗi thời vẫn đang được sử dụng"},
+  {word:"agility",level:"B2",pos:"noun",def:"Khả năng thích nghi nhanh, tính linh hoạt trong hành động"},
+  {word:"sophisticated",level:"B2",pos:"adjective",def:"Tinh vi, phức tạp và ở mức độ cao"},
+  {word:"necessitating",level:"C1",pos:"verb",def:"Đòi hỏi, bắt buộc phải có điều gì đó xảy ra"},
+  {word:"overhaul",level:"C1",pos:"noun/verb",def:"Cải tổ toàn diện, đại tu lại một hệ thống từ gốc rễ"},
+  {word:"robust",level:"B2",pos:"adjective",def:"Mạnh mẽ, vững chắc, khó bị phá vỡ"},
+  {word:"encryption",level:"B2",pos:"noun",def:"Quá trình mã hóa dữ liệu để bảo vệ thông tin"},
+  {word:"formidable",level:"C1",pos:"adjective",def:"Đáng gờm, cực kỳ ấn tượng hoặc khó vượt qua"},
+  {word:"intrusion",level:"C1",pos:"noun",def:"Sự xâm nhập trái phép vào hệ thống hoặc không gian riêng"},
+  {word:"pervasive",level:"C1",pos:"adjective",def:"Hiện diện hoặc lan rộng khắp mọi nơi, khó tránh"},
+  {word:"vigilance",level:"C1",pos:"noun",def:"Sự cảnh giác, trạng thái luôn chú ý để phát hiện nguy hiểm"},
+  {word:"futile",level:"B2",pos:"adjective",def:"Vô ích, không có tác dụng hay kết quả"},
+  {word:"holistic",level:"C1",pos:"adjective",def:"Toàn diện, xem xét tổng thể thay vì từng phần riêng lẻ"},
+  {word:"psychological resilience",level:"C1",pos:"noun phrase",def:"Sức bền tâm lý, khả năng phục hồi sau áp lực"},
+  {word:"fortification",level:"C2",pos:"noun",def:"Sự gia cố, củng cố — nghĩa bóng: tăng cường hệ thống phòng thủ"},
+  {word:"stakeholders",level:"B2",pos:"noun",def:"Các bên liên quan có quyền lợi gắn với tổ chức hoặc dự án"},
+  {word:"allocate",level:"B2",pos:"verb",def:"Phân bổ, phân phối nguồn lực cho mục đích cụ thể"},
+  {word:"irrevocable",level:"C2",pos:"adjective",def:"Không thể thu hồi hay khắc phục được"},
+  {word:"reputational damage",level:"C1",pos:"noun phrase",def:"Thiệt hại đến danh tiếng và uy tín của một tổ chức"},
+  {word:"fragile",level:"B1",pos:"adjective",def:"Mong manh, dễ bị tổn thương hoặc lung lay"},
+  {word:"compliance",level:"B2",pos:"noun",def:"Sự tuân thủ quy định, pháp luật hoặc tiêu chuẩn"},
+  {word:"skepticism",level:"C1",pos:"noun",def:"Thái độ hoài nghi, không dễ tin tưởng vào điều gì đó"},
+  {word:"negligent",level:"C1",pos:"adjective",def:"Cẩu thả, thiếu trách nhiệm đúng mức trong công việc"},
+  {word:"resilient",level:"B2",pos:"adjective",def:"Có khả năng phục hồi, bền bỉ sau khó khăn"},
+  {word:"pivot",level:"C1",pos:"verb",def:"Chuyển hướng chiến lược, xoay trục sang hướng tiếp cận mới"},
+  {word:"social engineering",level:"B2",pos:"noun phrase",def:"Tấn công bằng cách thao túng tâm lý con người để lấy thông tin"},
+  {word:"underscores",level:"C1",pos:"verb",def:"Nhấn mạnh, làm nổi bật tầm quan trọng của điều gì đó"},
+  {word:"integrates",level:"B1",pos:"verb",def:"Tích hợp, kết hợp nhiều yếu tố thành một hệ thống thống nhất"},
+  {word:"elevates",level:"B2",pos:"verb",def:"Nâng lên, đề cao vị thế hoặc chất lượng của điều gì đó"},
+  {word:"attack surface",level:"C1",pos:"noun phrase",def:"Tập hợp các điểm mà kẻ tấn công có thể khai thác trong hệ thống"},
+  {word:"perimeter-based",level:"C1",pos:"adjective",def:"Dựa trên mô hình bảo vệ ranh giới ngoài của hệ thống"},
+];
+
+let VOCAB = [...BUILTIN_VOCAB];
+
+function setLoadStatus(msg, pct) {
+  const el = document.getElementById('load-status'), bar = document.getElementById('load-bar');
+  if (el) el.textContent = msg;
+  if (bar) bar.style.width = pct + '%';
+}
+function initVocab() {
+  setLoadStatus('Đang nạp từ vựng...', 40);
+  const existing = new Set(BUILTIN_VOCAB.map(v => v.word.toLowerCase()));
+  const newWords = SHEET_VOCAB.filter(v => !existing.has(v.word.toLowerCase()));
+  VOCAB = [...BUILTIN_VOCAB, ...newWords];
+  setLoadStatus('✓ Sẵn sàng! Tổng ' + VOCAB.length + ' từ vựng ♡', 100);
+  setTimeout(finishLoad, 900);
+}
+function finishLoad() {
+  document.getElementById('home-total').textContent = VOCAB.length;
+  document.getElementById('home-total-stat').textContent = VOCAB.length;
+  updateHomeStats();
+  // Sync Moon3 deck vocab with full SHEET_VOCAB
+  if (DECKS.length > 0 && DECKS[0].id === 'moon3') { DECKS[0].vocab = SHEET_VOCAB.map(v => ({...v})); }
+  renderLibrary();
+  showScreen('home');
+}
+
+let gs = { mode:null,q:[],qi:0,score:0,correct:0,wrong:0,streak:0,bestStreak:0,combo:0,missed:[],timer:null,answered:false,gamesPlayed:0,globalBest:0,globalStreak:0 };
+function shuffle(a){return[...a].sort(()=>Math.random()-0.5);}
+function rand(a){return a[Math.floor(Math.random()*a.length)];}
+function getRandDefs(excl,n){return shuffle(VOCAB.filter(v=>v.word!==excl)).slice(0,n).map(v=>v.def);}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('screen-'+id).classList.add('active');}
+function goHome(){clearInterval(gs.timer);updateHomeStats();showScreen('home');}
+function updateHomeStats(){document.getElementById('home-best').textContent=gs.globalBest;document.getElementById('home-played').textContent=gs.gamesPlayed;document.getElementById('home-streak').textContent=gs.globalStreak;}
+function showXP(text){const t=document.createElement('div');t.className='xp-toast';t.textContent=text;document.body.appendChild(t);setTimeout(()=>t.remove(),1600);}
+function renderStreak(id,total){const el=document.getElementById(id);el.innerHTML='';const sz=total>30?'3px':total>15?'5px':'7px';for(let i=0;i<total;i++){const d=document.createElement('div');d.className='streak-dot';d.id=id+'-dot-'+i;d.style.height=sz;d.style.borderRadius='99px';el.appendChild(d);}}
+function markStreak(id,idx,hit){const d=document.getElementById(id+'-dot-'+idx);if(d)d.classList.add(hit?'hit':'miss');}
+
+function startMode(mode){gs.mode=mode;gs.score=0;gs.correct=0;gs.wrong=0;gs.streak=0;gs.combo=0;gs.missed=[];gs.answered=false;clearInterval(gs.timer);if(mode==='mc')startMC();else if(mode==='type')startType();else if(mode==='match')startMatch();else if(mode==='speed')startSpeed();}
+
+// MC
+function startMC(){gs.q=shuffle(VOCAB);gs.qi=0;renderStreak('mc-streak',gs.q.length);showScreen('mc');loadMC();}
+function loadMC(){
+  if(gs.qi>=gs.q.length){endGame();return;}
+  const v=gs.q[gs.qi];
+  document.getElementById('mc-progress').style.width=(gs.qi/gs.q.length*100)+'%';
+  document.getElementById('mc-progress-text').textContent=gs.qi+' / '+gs.q.length;
+  document.getElementById('mc-level').textContent=v.level+' · '+(gs.qi+1)+' of '+gs.q.length;
+  document.getElementById('mc-word').textContent=v.word;
+  document.getElementById('mc-pos').textContent=v.pos;
+  document.getElementById('mc-score').textContent=gs.score;
+  document.getElementById('mc-feedback').classList.remove('show');
+  document.getElementById('mc-next').classList.remove('show');
+  gs.answered=false;
+  const opts=shuffle([v.def,...getRandDefs(v.word,3)]);
+  const keys=['A','B','C','D'];
+  const c=document.getElementById('mc-options');c.innerHTML='';
+  opts.forEach((opt,i)=>{const btn=document.createElement('button');btn.className='opt-btn';btn.innerHTML='<span class="opt-key">'+keys[i]+'</span>'+opt;btn.onclick=()=>mcAnswer(opt===v.def,btn,v);c.appendChild(btn);});
+  startTimer('mc',15);
+}
+function mcAnswer(correct,btn,v){
+  if(gs.answered)return;gs.answered=true;clearInterval(gs.timer);
+  document.querySelectorAll('.opt-btn').forEach(b=>{b.disabled=true;if(b.innerHTML.includes(v.def))b.classList.add('correct');});
+  const fb=document.getElementById('mc-feedback');
+  if(correct){btn.classList.add('correct');gs.correct++;gs.streak++;gs.combo++;gs.bestStreak=Math.max(gs.bestStreak,gs.streak);const pts=gs.combo>=3?20:10;gs.score+=pts;markStreak('mc-streak',gs.qi,true);fb.innerHTML='<strong>✓ Chính xác!</strong> '+(gs.combo>=3?'🔥 Combo x'+gs.combo+' (+'+pts+' pts)':'+10 pts ♡')+'<br><em style="color:var(--muted)">'+v.word+'</em> — '+v.def;showXP(gs.combo>=3?'🔥 Combo x'+gs.combo:'+'+pts+' pts ♡');}
+  else{btn.classList.add('wrong');gs.wrong++;gs.streak=0;gs.combo=0;gs.missed.push(v);markStreak('mc-streak',gs.qi,false);fb.innerHTML='<strong>✗ Sai rồi~</strong> Đáp án đúng:<br><em style="color:var(--accent)">'+v.word+'</em> — '+v.def;}
+  fb.classList.add('show');document.getElementById('mc-next').classList.add('show');document.getElementById('mc-score').textContent=gs.score;
+}
+function mcNext(){gs.qi++;loadMC();}
+
+// TYPE
+function startType(){gs.q=shuffle(VOCAB);gs.qi=0;renderStreak('type-streak',gs.q.length);showScreen('type');loadType();}
+let hintCount=0;
+function loadType(){
+  if(gs.qi>=gs.q.length){endGame();return;}
+  const v=gs.q[gs.qi];hintCount=0;
+  document.getElementById('type-progress').style.width=(gs.qi/gs.q.length*100)+'%';
+  document.getElementById('type-progress-text').textContent=gs.qi+' / '+gs.q.length;
+  document.getElementById('type-level').textContent=v.level+' · '+v.pos;
+  document.getElementById('type-def').textContent=v.def;
+  document.getElementById('type-score').textContent=gs.score;
+  document.getElementById('type-feedback').classList.remove('show');
+  document.getElementById('type-next').classList.remove('show');
+  const inp=document.getElementById('type-input');
+  inp.value='';inp.className='type-input';inp.disabled=false;inp.placeholder='Gõ từ vựng vào đây...';
+  const hints=document.getElementById('type-hints');hints.style.display='none';hints.innerHTML='';
+  gs.answered=false;setTimeout(()=>inp.focus(),100);
+}
+function showHint(){const v=gs.q[gs.qi];const w=v.word.toLowerCase();hintCount=Math.min(hintCount+1,Math.floor(w.length/2));const hints=document.getElementById('type-hints');hints.style.display='block';hints.innerHTML=w.split('').map((c,i)=>c===' '?'<span> </span>':i<hintCount?'<span class="revealed">'+c+'</span>':'<span>_</span>').join('');}
+function typeKeydown(e){if(e.key==='Enter')checkType();}
+function checkType(){
+  if(gs.answered)return;
+  const v=gs.q[gs.qi];const inp=document.getElementById('type-input');
+  const correct=inp.value.trim().toLowerCase()===v.word.toLowerCase();
+  gs.answered=true;inp.disabled=true;
+  const fb=document.getElementById('type-feedback');
+  if(correct){inp.classList.add('correct');gs.correct++;gs.streak++;gs.combo++;gs.bestStreak=Math.max(gs.bestStreak,gs.streak);const pts=hintCount===0?25:15;gs.score+=pts;markStreak('type-streak',gs.qi,true);fb.innerHTML='<strong>✓ Xuất sắc!</strong> +'+pts+' pts'+(hintCount===0?' 🎯 No hint!':'')+'<br><em style="color:var(--muted)">'+v.word+'</em> — '+v.def;showXP('+'+pts+' pts ♡');}
+  else{inp.classList.add('wrong');gs.wrong++;gs.streak=0;gs.combo=0;gs.missed.push(v);markStreak('type-streak',gs.qi,false);fb.innerHTML='<strong>✗ Chưa đúng~</strong> Từ đúng: <em style="color:var(--accent)">'+v.word+'</em><br>'+v.def;}
+  fb.classList.add('show');document.getElementById('type-score').textContent=gs.score;document.getElementById('type-next').classList.add('show');
+}
+function typeNext(){gs.qi++;loadType();}
+
+// MATCH
+let matchSelected=null,matchPairs=[],matchDone=0,matchQueue=[],matchRound=0;
+function startMatch(){
+  matchQueue=shuffle(VOCAB);matchRound=0;
+  gs.score=0;gs.correct=0;gs.wrong=0;gs.missed=[];
+  showScreen('match');
+  loadMatchRound();
+}
+function loadMatchRound(){
+  const start=matchRound*6;
+  if(start>=matchQueue.length){endGame();return;}
+  const items=matchQueue.slice(start,start+6);
+  matchPairs=items;matchSelected=null;matchDone=0;
+  const totalRounds=Math.ceil(matchQueue.length/6);
+  const doneRounds=matchRound;
+  document.getElementById('match-progress').style.width=(doneRounds/totalRounds*100)+'%';
+  document.getElementById('match-progress-text').textContent='Vòng '+(matchRound+1)+' / '+totalRounds;
+  document.getElementById('match-score').textContent=gs.score;
+  document.getElementById('match-feedback').classList.remove('show');
+  const wc=document.getElementById('match-words'),dc=document.getElementById('match-defs');
+  wc.innerHTML='';dc.innerHTML='';
+  items.forEach(v=>{const w=document.createElement('div');w.className='match-item';w.textContent=v.word;w.dataset.word=v.word;w.dataset.type='word';w.onclick=()=>matchClick(w);wc.appendChild(w);});
+  shuffle(items).forEach(v=>{const d=document.createElement('div');d.className='match-item match-def';d.textContent=v.def;d.dataset.word=v.word;d.dataset.type='def';d.onclick=()=>matchClick(d);dc.appendChild(d);});
+}
+function matchClick(el){if(el.classList.contains('matched'))return;if(!matchSelected){matchSelected=el;el.classList.add('selected');return;}if(matchSelected===el){el.classList.remove('selected');matchSelected=null;return;}if(matchSelected.dataset.type===el.dataset.type){matchSelected.classList.remove('selected');matchSelected=el;el.classList.add('selected');return;}const a=matchSelected,b=el;a.classList.remove('selected');matchSelected=null;if(a.dataset.word===b.dataset.word){a.classList.add('matched');b.classList.add('matched');matchDone++;gs.correct++;gs.score+=15;document.getElementById('match-score').textContent=gs.score;const totalRounds=Math.ceil(matchQueue.length/6);document.getElementById('match-progress').style.width=((matchRound+matchDone/matchPairs.length)/totalRounds*100)+'%';showXP('+15 pts ♡');if(matchDone===matchPairs.length){const fb=document.getElementById('match-feedback');const isLast=(matchRound+1)*6>=matchQueue.length;fb.innerHTML=isLast?'<strong>🎀 Hoàn thành tất cả!</strong> '+matchQueue.length+' từ · Bonus +20 pts ♡':'<strong>🌸 Vòng '+(matchRound+1)+' xong!</strong> +20 pts bonus · Tiếp tục vòng '+(matchRound+2)+'~';fb.classList.add('show');gs.score+=20;matchRound++;setTimeout(()=>{fb.classList.remove('show');if(isLast)endGame();else loadMatchRound();},1600);}}else{gs.wrong++;a.classList.add('wrong-flash');b.classList.add('wrong-flash');const miss=matchPairs.find(v=>v.word===a.dataset.word);if(miss&&!gs.missed.find(m=>m.word===miss.word))gs.missed.push(miss);setTimeout(()=>{a.classList.remove('wrong-flash');b.classList.remove('wrong-flash');},400);const fb=document.getElementById('match-feedback');fb.innerHTML='<strong>✗</strong> Chưa khớp — thử lại nhé~';fb.classList.add('show');setTimeout(()=>fb.classList.remove('show'),900);}}
+
+// SPEED
+function startSpeed(){gs.q=shuffle(VOCAB);gs.qi=0;showScreen('speed');loadSpeed();}
+function loadSpeed(){if(gs.qi>=gs.q.length){endGame();return;}clearInterval(gs.timer);const v=gs.q[gs.qi];const isCorrect=Math.random()>0.4;document.getElementById('speed-word').textContent=v.word;if(isCorrect){document.getElementById('speed-def').textContent=v.def;gs._speedCorrect=true;}else{document.getElementById('speed-def').textContent=rand(VOCAB.filter(x=>x.word!==v.word)).def;gs._speedCorrect=false;}gs._speedV=v;document.getElementById('speed-progress').style.width=(gs.qi/gs.q.length*100)+'%';document.getElementById('speed-progress-text').textContent=gs.qi+' / '+gs.q.length;document.getElementById('speed-score').textContent=gs.score;document.getElementById('speed-feedback').classList.remove('show');document.getElementById('speed-true').disabled=false;document.getElementById('speed-false').disabled=false;gs.answered=false;startTimer('speed',5);}
+function speedAnswer(userSays){if(gs.answered)return;gs.answered=true;clearInterval(gs.timer);document.getElementById('speed-true').disabled=true;document.getElementById('speed-false').disabled=true;const correct=userSays===gs._speedCorrect;const fb=document.getElementById('speed-feedback');const v=gs._speedV;if(correct){gs.correct++;gs.score+=10;gs.streak++;gs.combo++;gs.bestStreak=Math.max(gs.bestStreak,gs.streak);fb.innerHTML='<strong>✓ Đúng rồi!</strong> +10 pts — <em style="color:var(--accent)">'+v.word+'</em>: '+v.def;showXP('+10 pts ⚡');}else{gs.wrong++;gs.streak=0;gs.combo=0;gs.missed.push(v);fb.innerHTML='<strong>✗ Sai~</strong> — <em style="color:var(--accent)">'+v.word+'</em>: '+v.def;}fb.classList.add('show');document.getElementById('speed-score').textContent=gs.score;setTimeout(()=>{gs.qi++;loadSpeed();},1200);}
+
+// TIMER
+function startTimer(mode,seconds){const numEl=document.getElementById(mode+'-timer');const circle=document.getElementById(mode+'-timer-circle');const total=163.4;let t=seconds;if(numEl)numEl.textContent=t;if(circle)circle.style.strokeDashoffset='0';clearInterval(gs.timer);gs.timer=setInterval(()=>{t--;if(numEl)numEl.textContent=t;if(circle){circle.style.strokeDashoffset=total*(1-t/seconds);circle.style.stroke=t<=3?'var(--danger)':'var(--accent)';}if(t<=0){clearInterval(gs.timer);if(mode==='mc'&&!gs.answered){gs.answered=true;gs.wrong++;gs.streak=0;gs.combo=0;const v=gs.q[gs.qi];gs.missed.push(v);markStreak('mc-streak',gs.qi,false);document.querySelectorAll('.opt-btn').forEach(b=>{b.disabled=true;if(b.innerHTML.includes(v.def))b.classList.add('correct');});const fb=document.getElementById('mc-feedback');fb.innerHTML='<strong>⏱ Hết giờ~!</strong> Đáp án: <em style="color:var(--accent)">'+v.word+'</em> — '+v.def;fb.classList.add('show');document.getElementById('mc-next').classList.add('show');}else if(mode==='speed'&&!gs.answered)speedAnswer(!gs._speedCorrect);}},1000);}
+
+// END GAME
+function endGame(){
+  clearInterval(gs.timer);gs.gamesPlayed++;gs.globalBest=Math.max(gs.globalBest,gs.score);gs.globalStreak=Math.max(gs.globalStreak,gs.bestStreak);
+  const total=gs.correct+gs.wrong;const pct=total>0?Math.round(gs.correct/total*100):0;
+  document.getElementById('result-pct').textContent=pct;document.getElementById('res-correct').textContent=gs.correct;document.getElementById('res-wrong').textContent=gs.wrong;document.getElementById('res-pts').textContent=gs.score;
+  let emoji='🌸',label='Tiếp tục cố gắng nhé~!',gradeText='Cố lên! 🌱',gradeStyle='background:rgba(251,113,133,0.12);color:#e11d48';
+  if(pct>=90){emoji='🎀';label='Xuất sắc! Bạn giỏi lắm rồi ♡';gradeText='✦ S Rank ✦';gradeStyle='background:linear-gradient(135deg,rgba(244,114,182,0.15),rgba(192,132,252,0.15));color:#9333ea';}
+  else if(pct>=75){emoji='🌷';label='Rất tốt! Còn một vài từ cần ôn thêm nha~';gradeText='♡ A Rank';gradeStyle='background:rgba(110,231,183,0.15);color:#059669';}
+  else if(pct>=50){emoji='🍀';label='Khá tốt! Ôn lại các từ bị sai nhé!';gradeText='♪ B Rank';gradeStyle='background:rgba(251,191,36,0.15);color:#d97706';}
+  document.getElementById('result-emoji').textContent=emoji;document.getElementById('result-label').textContent=label;
+  const grade=document.getElementById('result-grade');grade.textContent=gradeText;grade.style.cssText=gradeStyle+';padding:6px 20px;border-radius:99px;font-family:var(--font-body);font-size:13px;font-weight:700;';
+  const missedSec=document.getElementById('missed-section');
+  if(gs.missed.length>0){missedSec.innerHTML='<div class="missed-title">🌸 Từ cần ôn lại ('+gs.missed.length+')</div>'+gs.missed.map(v=>'<div class="missed-item"><span class="missed-word">'+v.word+'</span><span class="missed-def">'+v.def+'</span></div>').join('');}
+  else{missedSec.innerHTML='<div style="text-align:center;font-size:24px;padding:16px 0">🎉 Không có từ nào bị sai!</div>';}
+  document.getElementById('retry-btn').onclick=()=>startMode(gs.mode);
+  showScreen('result');
+}
+
+
+// ── DECKS DATA ────────────────────────────────────
+// Each deck: { id, name, emoji, color, vocab: [{word, def, level, pos}] }
+const DECK_COLORS = [
+  { bg: 'linear-gradient(135deg,#f472b6,#c084fc)', tag: 'background:rgba(244,114,182,0.15);color:#db2777' },
+  { bg: 'linear-gradient(135deg,#6ee7b7,#34d399)',  tag: 'background:rgba(110,231,183,0.2);color:#059669' },
+  { bg: 'linear-gradient(135deg,#fbbf24,#fdba74)',  tag: 'background:rgba(251,191,36,0.18);color:#d97706' },
+  { bg: 'linear-gradient(135deg,#fb7185,#f472b6)',  tag: 'background:rgba(251,113,133,0.15);color:#e11d48' },
+  { bg: 'linear-gradient(135deg,#60a5fa,#818cf8)',  tag: 'background:rgba(96,165,250,0.2);color:#2563eb' },
+  { bg: 'linear-gradient(135deg,#c084fc,#e879f9)',  tag: 'background:rgba(192,132,252,0.2);color:#7c3aed' },
+];
+const DECK_EMOJIS = ['📖','🌸','🎀','🍀','🌷','✨','🦋','🌙','⭐','🎯'];
+
+let DECKS = [
+  {
+    id: 'moon3',
+    name: 'Moon số 3',
+    emoji: '🌙',
+    colorIdx: 0,
+    vocab: SHEET_VOCAB.map(v => ({...v}))
+  }
+];
+let activeDeckId = null;
+
+function getDeck(id) { return DECKS.find(d => d.id === id); }
+
+function renderLibrary() {
+  const grid = document.getElementById('deck-grid');
+  const totalWords = DECKS.reduce((s, d) => s + d.vocab.length, 0);
+  document.getElementById('lib-total-info').textContent = DECKS.length + ' bộ đề · ' + totalWords + ' từ vựng';
+
+  grid.innerHTML = '';
+  DECKS.forEach((deck, i) => {
+    const col = DECK_COLORS[deck.colorIdx % DECK_COLORS.length];
+    const card = document.createElement('div');
+    card.className = 'deck-card';
+    card.style.cssText = '';
+    card.innerHTML = `
+      <div style="position:absolute;top:0;left:0;right:0;height:4px;border-radius:20px 20px 0 0;background:${col.bg}"></div>
+      <span class="deck-emoji">${deck.emoji}</span>
+      <div class="deck-name">${deck.name}</div>
+      <div class="deck-count">${deck.vocab.length} từ vựng</div>
+      <span class="deck-tag" style="${col.tag}">Bộ ${i+1}</span>
+    `;
+    card.onclick = () => openDeckDetail(deck.id);
+    grid.appendChild(card);
+  });
+
+  // Add new deck button
+  const addCard = document.createElement('div');
+  addCard.className = 'deck-add';
+  addCard.innerHTML = `<div class="deck-add-icon">➕</div><div class="deck-add-text">Thêm bộ từ</div><div class="deck-add-sub">Nhập thủ công hoặc từ CSV</div>`;
+  addCard.onclick = () => showScreen('add-deck');
+  grid.appendChild(addCard);
+}
+
+function openDeckDetail(deckId) {
+  const deck = getDeck(deckId);
+  if (!deck) return;
+  activeDeckId = deckId;
+  document.getElementById('detail-title').textContent = deck.emoji + ' ' + deck.name;
+  document.getElementById('detail-meta').textContent = deck.vocab.length + ' từ vựng · Bấm chơi để luyện tập~';
+  document.getElementById('popup-deck-name').textContent = deck.name;
+
+  const tbody = document.getElementById('detail-tbody');
+  tbody.innerHTML = '';
+  deck.vocab.forEach((v, i) => {
+    const lvClass = 'lv-' + (v.level || 'b2').toLowerCase().replace(/[^a-z0-9]/g,'');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="color:var(--muted);font-family:var(--font-body);font-size:12px;font-weight:600">${i+1}</td>
+      <td class="word-cell">${v.word}</td>
+      <td class="def-cell">${v.def}</td>
+      <td><span class="level-chip ${lvClass}">${v.level || 'B2'}</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  showScreen('deck-detail');
+}
+
+function openModePopup() {
+  document.getElementById('mode-popup').classList.add('show');
+}
+function closeModePopup() {
+  document.getElementById('mode-popup').classList.remove('show');
+}
+
+function startDeckMode(mode) {
+  closeModePopup();
+  const deck = getDeck(activeDeckId);
+  if (!deck) return;
+  // Override VOCAB with this deck's vocab for the game session
+  VOCAB = deck.vocab.map(v => ({...v}));
+  startMode(mode);
+}
+
+// ── ADD DECK FORM ─────────────────────────────────
+// ── CSV FILE UPLOAD ───────────────────────────────
+function handleCSVFile(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const label = document.getElementById('csv-drop-label');
+  label.innerHTML = '<div style="font-size:20px;margin-bottom:4px">⏳</div><div style="font-size:13px;font-weight:700;color:var(--accent2)">Đang đọc file...</div>';
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const text = e.target.result;
+    const textarea = document.getElementById('deck-vocab-input');
+    textarea.value = text.trim();
+    // Auto-fill deck name from filename if empty
+    const nameEl = document.getElementById('deck-name-input');
+    if (!nameEl.value.trim()) {
+      nameEl.value = file.name.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ');
+    }
+    label.innerHTML = '<div style="font-size:20px;margin-bottom:4px">✅</div><div style="font-size:13px;font-weight:700;color:var(--correct)">Đã load: ' + file.name + '</div><div style="font-size:11px;color:var(--muted);font-family:var(--font-body);margin-top:3px">Nội dung đã điền vào ô bên dưới — kiểm tra rồi bấm Thêm nhé~</div>';
+  };
+  reader.onerror = function() {
+    label.innerHTML = '<div style="font-size:20px;margin-bottom:4px">❌</div><div style="font-size:13px;font-weight:700;color:var(--danger)">Đọc file thất bại — thử lại nhé</div>';
+  };
+  reader.readAsText(file, 'UTF-8');
+}
+
+function cancelAddDeck() {
+  // Reset form fully before going back
+  document.getElementById('deck-name-input').value = '';
+  document.getElementById('deck-vocab-input').value = '';
+  document.getElementById('form-err').classList.remove('show');
+  document.getElementById('csv-file-input').value = '';
+  document.getElementById('csv-drop-label').innerHTML = '<div style="font-size:24px;margin-bottom:6px">📂</div><div style="font-size:13px;font-weight:700;color:var(--accent2)">Bấm để chọn file CSV</div><div style="font-size:11px;color:var(--muted);font-family:var(--font-body);margin-top:3px">Hỗ trợ .csv · không cần header · cột 1 = từ, cột 2 = nghĩa</div>';
+  showScreen('library');
+}
+
+function parseVocabText(raw) {
+  const lines = raw.split('\n').map(l => l.trim()).filter(l => l);
+  const vocab = [], badLines = [];
+  lines.forEach((line, i) => {
+    // Skip pure header-looking lines (no comma)
+    const commaIdx = line.indexOf(',');
+    if (commaIdx === -1) { badLines.push(i + 1); return; }
+    const word = line.slice(0, commaIdx).trim().replace(/^["']|["']$/g, '');
+    const def  = line.slice(commaIdx + 1).trim().replace(/^["']|["']$/g, '');
+    if (!word || !def) { badLines.push(i + 1); return; }
+    vocab.push({ word, def, level: 'B2', pos: 'word' });
+  });
+  return { vocab, badLines };
+}
+
+function submitNewDeck() {
+  const nameEl = document.getElementById('deck-name-input');
+  const vocabEl = document.getElementById('deck-vocab-input');
+  const errEl = document.getElementById('form-err');
+  errEl.classList.remove('show');
+
+  const name = nameEl.value.trim();
+  const raw = vocabEl.value.trim();
+
+  if (!name) { errEl.textContent = '⚠ Vui lòng nhập tên đề thi nhé~'; errEl.classList.add('show'); return; }
+  if (!raw)  { errEl.textContent = '⚠ Chưa có dữ liệu từ vựng — upload CSV hoặc nhập thủ công~'; errEl.classList.add('show'); return; }
+
+  const { vocab, badLines } = parseVocabText(raw);
+
+  if (vocab.length === 0) { errEl.textContent = '⚠ Không parse được từ nào — kiểm tra format: từ,nghĩa'; errEl.classList.add('show'); return; }
+  if (badLines.length > 0) {
+    errEl.textContent = '⚠ Bỏ qua ' + badLines.length + ' dòng lỗi format · Đã lấy được ' + vocab.length + ' từ';
+    errEl.classList.add('show');
+  }
+
+  // Always create a NEW deck — never overwrite
+  const newId = 'deck_' + Date.now() + '_' + Math.random().toString(36).slice(2,6);
+  const colorIdx = DECKS.length % DECK_COLORS.length;
+  const emoji = DECK_EMOJIS[DECKS.length % DECK_EMOJIS.length];
+  DECKS.push({ id: newId, name, emoji, colorIdx, vocab });
+
+  // Merge unique words into global VOCAB pool
+  const existing = new Set(VOCAB.map(v => v.word.toLowerCase()));
+  vocab.filter(v => !existing.has(v.word.toLowerCase())).forEach(v => { VOCAB.push(v); existing.add(v.word.toLowerCase()); });
+  updateVocabCount();
+
+  // Reset form fully for next addition
+  nameEl.value = '';
+  vocabEl.value = '';
+  document.getElementById('csv-file-input').value = '';
+  document.getElementById('csv-drop-label').innerHTML = '<div style="font-size:24px;margin-bottom:6px">📂</div><div style="font-size:13px;font-weight:700;color:var(--accent2)">Bấm để chọn file CSV</div><div style="font-size:11px;color:var(--muted);font-family:var(--font-body);margin-top:3px">Hỗ trợ .csv · không cần header · cột 1 = từ, cột 2 = nghĩa</div>';
+  errEl.classList.remove('show');
+
+  showXP('✓ Đã thêm "' + name + '" · ' + vocab.length + ' từ ♡');
+  renderLibrary();
+  showScreen('library');
+}
+
+function updateVocabCount() {
+  const n = VOCAB.length;
+  document.getElementById('home-total').textContent = n;
+  document.getElementById('home-total-stat').textContent = n;
+}
+
+// Close popup when clicking backdrop
+document.getElementById('mode-popup').addEventListener('click', function(e) {
+  if (e.target === this) closeModePopup();
+});
+
+// Wire CSV drop zone click → hidden file input
+document.getElementById('csv-drop-zone').addEventListener('click', function() {
+  document.getElementById('csv-file-input').click();
+});
+
+initVocab();
+// Render library after vocab loads (called in finishLoad)
+</script>
+</body>
+</html>
